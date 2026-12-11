@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-205828-0C37-HughesFiniteRepresentationErasure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can a finite alphabet $\\Sigma$ and finite languages $A,B\\subseteq\\Sigma^*$ have the following property? For every $u\\in A$ and $v\\in B$, the singleton spectrum $D(u,v)$ is an initial interval of the positive integers, yet there are integers $1\\le q<r$ with $q\\notin D(A,B)$ and $r\\in D(A,B)$.",
+          "title": "Hughes’s Finite Representation-Erasure Problem",
+          "value": "Determine whether competing representations from different source pairs can create a gap in the minimum insertion-degree spectrum of two finite languages whose singleton spectra all have no gaps."
+        },
+        "zh": {
+          "statement": "是否存在有限字母表 $\\Sigma$ 和有限语言 $A,B\\subseteq\\Sigma^*$，使得对每个 $u\\in A$ 和每个 $v\\in B$，单词对的谱 $D(u,v)$ 都是正整数的初始区间，却有整数 $1\\le q<r$ 满足 $q\\notin D(A,B)$ 且 $r\\in D(A,B)$？",
+          "title": "Hughes 的有限表示消除问题",
+          "value": "判断两个有限语言的每个源词对的单词谱均无间隙时，来自不同源词对的竞争表示能否使整个语言对的最小插入度数谱出现间隙。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Charles E. Hughes"
+        ],
+        "locator": "Section Eleven, page nine, Problem One, Finite Representation-Erasure Problem",
+        "path": "README.md",
+        "prior_credit": "Charles E. Hughes presents the question and establishes the conditional result for source-pair-separable languages. The author’s disclosure credits AI-assisted discussions with initiating the formulation of the insertion-degree spectrum and no-gap questions.",
+        "revision": "4ea80cd834bc5ecbde692ed772a46431b2a0e427",
+        "sha256": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee"
+      },
+      "state": "preparing",
+      "target_digest": "7899319e822c975f9d17e1eaf5290a3f361275ce2bbbb2e26cced61cc79fa357"
+    }
+  }
 }
