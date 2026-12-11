@@ -24,6 +24,30 @@
           "value": "判断两个有限语言的每个源词对的单词谱均无间隙时，来自不同源词对的竞争表示能否使整个语言对的最小插入度数谱出现间隙。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty factors are permitted. An empty language yields an empty spectrum, and an alphabet of size zero admits only the empty word. The strict gap condition requires an attained larger degree.",
+        "correspondence": {
+          "conclusion": "The proposition asks for a missing positive minimum insertion degree below a larger attained minimum degree for the same full language pair.",
+          "correspondence": "The alternating factors and last base factor give the Lean list of pairs and tail. The minimum is witnessed by attainment and exclusion of all smaller positive degrees, and the gap by a pair of ordered degrees.",
+          "definitions": "Section Two fixes the finite alphabet and the factorization for positive-degree insertion. Section Eleven defines the shuffle minimum, its language spectrum, and the singleton specialization.",
+          "hypotheses": "The two languages are finite and lie over one finite alphabet. Initial-interval membership is required for every singleton spectrum belonging to a source pair in their Cartesian product.",
+          "reviewer": "site-review-ltkR4lzn-x4CrASetWaDdCaRyjLJhYLkjF-gZDc6f0Y",
+          "scope": "The target covers the finite representation-erasure question on page nine. The related conjectures treat all languages or all singleton pairs, and the separate depth question measures stages of repeated insertion.",
+          "source_statement": "Hughes asks in Section Eleven, Problem One, whether competing source pairs can create a gap for finite languages whose individual source-pair spectra are initial intervals."
+        },
+        "dependencies": "The formalization uses the elementary list factorization and the least-element property of positive natural degrees. It requires no result about iterated insertion or the general singleton conjecture.",
+        "domains": "The finite alphabet is represented by the letters below a natural size, words by finite lists, and languages by finite sets of words. Degrees range over positive natural numbers.",
+        "evidence": {
+          "audit_sha256": "c619fa626c1311dd0bff703d47f8d660c636d80579c90a5c151a9b817d7db3ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b56ead45a46be2741db5113a888f82aa395e3a23e8cf6c21d1b2385c28c51b4"
+        },
+        "nonvacuity": "The local requirement has examples, including the language pair formed by the singleton empty-word language in both positions. For nonempty languages degree one is attained by concatenating a base word and an inserted word.",
+        "preparer": "site-publication-4ea80cd834bc5ecbde692ed772a46431b2a0e427",
+        "reviewer": "site-review-ltkR4lzn-x4CrASetWaDdCaRyjLJhYLkjF-gZDc6f0Y",
+        "source_sha256": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee",
+        "target_digest": "7899319e822c975f9d17e1eaf5290a3f361275ce2bbbb2e26cced61cc79fa357"
+      },
       "source": {
         "authors": [
           "Charles E. Hughes"
@@ -34,7 +58,7 @@
         "revision": "4ea80cd834bc5ecbde692ed772a46431b2a0e427",
         "sha256": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7899319e822c975f9d17e1eaf5290a3f361275ce2bbbb2e26cced61cc79fa357"
     }
   }
