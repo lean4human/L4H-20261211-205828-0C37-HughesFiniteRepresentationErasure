@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Can a finite alphabet $\\Sigma$ and finite languages $A,B\\subseteq\\Sigma^*$",
+      "id": "finite-domain",
+      "lean_fragment": "  ∃ alphabetSize : Nat,\n    let Word := List (Fin alphabetSize)\n    let insertsAtDegree (A B : Set Word) (k : Nat) (w : Word) : Prop :=\n      0 < k ∧\n        ∃ (pieces : List (Word × Word)) (tail : Word),\n          pieces.length = k ∧\n            (pieces.map Prod.snd).flatten ∈ A ∧\n            ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n            (pieces.map (fun p => p.1 ++ p.2)).flatten ++ tail = w\n    let spectrum (A B : Set Word) (k : Nat) : Prop :=\n      ∃ w : Word,\n        insertsAtDegree A B k w ∧\n          ∀ j : Nat, 0 < j → j < k → ¬ insertsAtDegree A B j w\n    ∃ A B : Set Word,\n      A.Finite ∧ B.Finite ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge1$, write $I_k(A,B)$ for the set of words of the form $x_1y_1x_2y_2\\cdots x_ky_kx_{k+1}$ with $y_1\\cdots y_k\\in A$ and $x_1\\cdots x_{k+1}\\in B$. Juxtaposition is concatenation, and every factor may be empty.",
+      "id": "degree-insertion",
+      "lean_fragment": "    let insertsAtDegree (A B : Set Word) (k : Nat) (w : Word) : Prop :=\n      0 < k ∧\n        ∃ (pieces : List (Word × Word)) (tail : Word),\n          pieces.length = k ∧\n            (pieces.map Prod.snd).flatten ∈ A ∧\n            ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n            (pieces.map (fun p => p.1 ++ p.2)).flatten ++ tail = w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The shuffle $\\operatorname{Sh}(A,B)$ is $\\bigcup_{k\\ge1} I_k(A,B)$. For $w\\in\\operatorname{Sh}(A,B)$ put $d_{A,B}(w)=\\min\\{k\\ge1:w\\in I_k(A,B)\\}$.",
+      "id": "shuffle-and-minimum",
+      "lean_fragment": "    let spectrum (A B : Set Word) (k : Nat) : Prop :=\n      ∃ w : Word,\n        insertsAtDegree A B k w ∧\n          ∀ j : Nat, 0 < j → j < k → ¬ insertsAtDegree A B j w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D(A,B)=\\{d_{A,B}(w):w\\in\\operatorname{Sh}(A,B)\\}$",
+      "id": "language-spectrum",
+      "lean_fragment": "    let spectrum (A B : Set Word) (k : Nat) : Prop :=\n      ∃ w : Word,\n        insertsAtDegree A B k w ∧\n          ∀ j : Nat, 0 < j → j < k → ¬ insertsAtDegree A B j w",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $u\\in A$ and $v\\in B$, the singleton spectrum $D(u,v)$ is an initial interval of the positive integers",
+      "id": "local-singleton-no-gap",
+      "lean_fragment": "    ∃ A B : Set Word,\n      A.Finite ∧ B.Finite ∧\n        (∀ u ∈ A, ∀ v ∈ B, ∀ q r : Nat, 0 < q → q ≤ r →\n          spectrum ({u} : Set Word) ({v} : Set Word) r →\n            spectrum ({u} : Set Word) ({v} : Set Word) q) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there are integers $1\\le q<r$ with $q\\notin D(A,B)$ and $r\\in D(A,B)$.",
+      "id": "existential-gap",
+      "lean_fragment": "    ∃ A B : Set Word,\n      A.Finite ∧ B.Finite ∧\n        (∀ u ∈ A, ∀ v ∈ B, ∀ q r : Nat, 0 < q → q ≤ r →\n          spectrum ({u} : Set Word) ({v} : Set Word) r →\n            spectrum ({u} : Set Word) ({v} : Set Word) q) ∧\n        ∃ q r : Nat, 0 < q ∧ q < r ∧ ¬ spectrum A B q ∧ spectrum A B r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4ea80cd834bc5ecbde692ed772a46431b2a0e427",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the existence of a gap for two finite languages under the local hypothesis that the spectrum of each of their source pairs is an initial interval of the positive integers. It measures the least positive degree of a single insertion.",
+      "credit": "Charles E. Hughes states the problem. Assuming the Singleton No-Gap Conjecture, he proves no gaps for finite languages when distinct source pairs have disjoint shuffle sets. His disclosure credits AI-assisted discussions with initiating the insertion-degree spectrum and no-gap questions. Hughes independently reviewed and revised the assisted material.",
+      "motivation": "A shuffled word can have representations from several pairs of source words. A representation at a smaller insertion degree can lower the minimum assigned to that word. Hughes asks whether this can remove every witness of an intermediate degree while a larger degree remains attained.",
+      "statement": "Can a finite alphabet $\\Sigma$ and finite languages $A,B\\subseteq\\Sigma^*$ have the following property? For every $u\\in A$ and $v\\in B$, the singleton spectrum $D(u,v)$ is an initial interval of the positive integers, yet there are integers $1\\le q<r$ with $q\\notin D(A,B)$ and $r\\in D(A,B)$.",
+      "title": "Hughes’s Finite Representation-Erasure Problem"
+    },
+    "zh": {
+      "contribution": "目标刻画两个有限语言的谱出现间隙的可能性。局部假设是所选语言的每个源词对的谱均为正整数的初始区间。这里的度数是一次插入所需的最小正度数。",
+      "credit": "Charles E. Hughes 提出该问题，并在单词对无间隙猜想成立的前提下，证明不同源词对的交错集合互不相交时有限语言对的谱无间隙。论文的披露声明将插入度数谱和无间隙问题的最初形成归功于人工智能辅助讨论。Hughes 独立审核并修订了辅助材料。",
+      "motivation": "同一个交错所得词可能来自多个源词对，其中度数较低的表示可以降低这个词的最小插入度数。Hughes 问这种竞争能否消去某个中间度数的全部见证，同时仍有词实现更高的最小度数。",
+      "statement": "是否存在有限字母表 $\\Sigma$ 和有限语言 $A,B\\subseteq\\Sigma^*$，使得对每个 $u\\in A$ 和每个 $v\\in B$，单词对的谱 $D(u,v)$ 都是正整数的初始区间，却有整数 $1\\le q<r$ 满足 $q\\notin D(A,B)$ 且 $r\\in D(A,B)$？",
+      "title": "Hughes 的有限表示消除问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-205828-0C37-HughesFiniteRepresentationErasure",
+  "review_scope": {
+    "boundary_cases": "Empty factors are permitted. An empty language yields an empty spectrum, and an alphabet of size zero admits only the empty word. The strict gap condition requires an attained larger degree.",
+    "correspondence": {
+      "conclusion": "The proposition asks for a missing positive minimum insertion degree below a larger attained minimum degree for the same full language pair.",
+      "correspondence": "The alternating factors and last base factor give the Lean list of pairs and tail. The minimum is witnessed by attainment and exclusion of all smaller positive degrees, and the gap by a pair of ordered degrees.",
+      "definitions": "Section Two fixes the finite alphabet and the factorization for positive-degree insertion. Section Eleven defines the shuffle minimum, its language spectrum, and the singleton specialization.",
+      "hypotheses": "The two languages are finite and lie over one finite alphabet. Initial-interval membership is required for every singleton spectrum belonging to a source pair in their Cartesian product.",
+      "reviewer": "site-review-ltkR4lzn-x4CrASetWaDdCaRyjLJhYLkjF-gZDc6f0Y",
+      "scope": "The target covers the finite representation-erasure question on page nine. The related conjectures treat all languages or all singleton pairs, and the separate depth question measures stages of repeated insertion.",
+      "source_statement": "Hughes asks in Section Eleven, Problem One, whether competing source pairs can create a gap for finite languages whose individual source-pair spectra are initial intervals."
+    },
+    "dependencies": "The formalization uses the elementary list factorization and the least-element property of positive natural degrees. It requires no result about iterated insertion or the general singleton conjecture.",
+    "domains": "The finite alphabet is represented by the letters below a natural size, words by finite lists, and languages by finite sets of words. Degrees range over positive natural numbers.",
+    "nonvacuity": "The local requirement has examples, including the language pair formed by the singleton empty-word language in both positions. For nonempty languages degree one is attained by concatenating a base word and an inserted word.",
+    "preparer": "site-publication-4ea80cd834bc5ecbde692ed772a46431b2a0e427",
+    "reviewer": "site-review-ltkR4lzn-x4CrASetWaDdCaRyjLJhYLkjF-gZDc6f0Y",
+    "source_sha256": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee",
+    "target_digest": "7899319e822c975f9d17e1eaf5290a3f361275ce2bbbb2e26cced61cc79fa357"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Charles E. Hughes"
+    ],
+    "locator": "Section Eleven, page nine, Problem One, Finite Representation-Erasure Problem",
+    "path": "README.md",
+    "prior_credit": "Charles E. Hughes presents the question and establishes the conditional result for source-pair-separable languages. The author’s disclosure credits AI-assisted discussions with initiating the formulation of the insertion-degree spectrum and no-gap questions.",
+    "revision": "4ea80cd834bc5ecbde692ed772a46431b2a0e427",
+    "sha256": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee"
+  },
+  "source_digest": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee",
+  "sources": {
+    "README.md": {
+      "sha256": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ alphabetSize : Nat,\n    let Word := List (Fin alphabetSize)\n    let insertsAtDegree (A B : Set Word) (k : Nat) (w : Word) : Prop :=\n      0 < k ∧\n        ∃ (pieces : List (Word × Word)) (tail : Word),\n          pieces.length = k ∧\n            (pieces.map Prod.snd).flatten ∈ A ∧\n            ((pieces.map Prod.fst).flatten ++ tail) ∈ B ∧\n            (pieces.map (fun p => p.1 ++ p.2)).flatten ++ tail = w\n    let spectrum (A B : Set Word) (k : Nat) : Prop :=\n      ∃ w : Word,\n        insertsAtDegree A B k w ∧\n          ∀ j : Nat, 0 < j → j < k → ¬ insertsAtDegree A B j w\n    ∃ A B : Set Word,\n      A.Finite ∧ B.Finite ∧\n        (∀ u ∈ A, ∀ v ∈ B, ∀ q r : Nat, 0 < q → q ≤ r →\n          spectrum ({u} : Set Word) ({v} : Set Word) r →\n            spectrum ({u} : Set Word) ({v} : Set Word) q) ∧\n        ∃ q r : Nat, 0 < q ∧ q < r ∧ ¬ spectrum A B q ∧ spectrum A B r\n",
+    "state": "preparing",
+    "target_digest": "7899319e822c975f9d17e1eaf5290a3f361275ce2bbbb2e26cced61cc79fa357"
+  },
+  "target_id": "proposition"
+}

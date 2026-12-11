@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "An alphabet of size zero admits only the empty word, so any positive degree realized as a minimum is one.",
+      "clause": "finite-domain",
+      "conclusion": "The remaining conditions concern one pair of finite languages over that alphabet, as required by the existence question.",
+      "definitions": "Finite lists on the finite type at that size represent finite words. Relabeling any finite alphabet by a bijection preserves concatenation, insertion, and equality of outputs.",
+      "dependencies": "The encoding uses finite types, finite lists, and finite sets. Its correspondence follows by transporting lists along a bijection of alphabets.",
+      "hypotheses": "Both languages separately satisfy set finiteness. Every word in either language uses letters from the same chosen alphabet.",
+      "nonvacuity": "For any alphabet the singleton language consisting of the empty word is available, so the finite language domains admit actual pairs. The gap condition separately requires a larger degree witness.",
+      "quantifiers": "A single existential natural alphabet size supplies the common domain for both finite languages, which are also existentially quantified.",
+      "scope_and_credit": "Hughes gives the finite alphabet convention in Section Two and specifies finite languages in Section Eleven, Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every factor, including the last base factor, may be the empty list. The positive degree condition excludes a list with zero pairs.",
+      "clause": "degree-insertion",
+      "conclusion": "The witnessed factorization is precisely membership in the set of outputs obtained by one insertion at the specified degree.",
+      "definitions": "First components are the base factors and second components are the inserted factors. The final tail is the last base factor. Concatenating each pair and appending that tail produces the interleaved output.",
+      "dependencies": "List length, maps on the projections, flattening, and append implement the decomposition directly. Reading the alternating factors in order reconstructs the list and tail.",
+      "hypotheses": "The degree is positive. The concatenated second components belong to the first language, and the concatenated first components followed by the tail belong to the second language.",
+      "nonvacuity": "Given a word from each language, taking the base word as the first base factor and the inserted word as the first inserted factor produces their concatenation at degree one.",
+      "quantifiers": "For fixed languages, a positive degree, and a candidate output, the definition asks for a list of exactly that many factor pairs and an additional base factor.",
+      "scope_and_credit": "The factorization is Hughes's Section Two definition of insertion by degree. The two language roles retain the ordering of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree one the smaller positive degree condition is vacuous. An output outside the shuffle has no attained minimum and contributes no degree.",
+      "clause": "shuffle-and-minimum",
+      "conclusion": "The predicate identifies the least positive insertion degree of the output over all representations from the two given languages.",
+      "definitions": "A word belongs to the shuffle exactly when some positive insertion degree produces it. The minimum is characterized by attainment at the chosen degree and exclusion of all smaller positive degrees.",
+      "dependencies": "The characterization uses the previously defined degree insertion and well-ordering of the naturals. The Lean predicate expresses shuffle membership through attainment.",
+      "hypotheses": "The positive-degree insertion witness places the word in the shuffle. The smaller-degree test ranges over every permitted factorization through the insertion predicate.",
+      "nonvacuity": "A word in the shuffle has a nonempty set of admissible positive degrees and hence a least one by well-ordering of the naturals.",
+      "quantifiers": "For an output and a proposed minimum, every smaller positive natural degree is tested on that same output with both languages fixed.",
+      "scope_and_credit": "Ordinary shuffle is the union in Section Two. The minimum insertion degree is defined in Section Eleven on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When either language is empty, no insertion witness satisfies both membership tests and the spectrum is empty. Degree zero is outside every spectrum.",
+      "clause": "language-spectrum",
+      "conclusion": "A degree belongs to the spectrum exactly when some word realizes it as its minimum. The language-level test therefore includes competing source pairs.",
+      "definitions": "The degree spectrum is the image of the shuffle under the minimum insertion degree. The existential witness and exclusion of smaller degrees give this image as a predicate.",
+      "dependencies": "The spectrum reuses the insertion predicate with the full languages for both the witness and the smaller-degree exclusion.",
+      "hypotheses": "A witness must admit insertion at the proposed positive degree. Each smaller positive degree must fail to produce that word from the entire pair of languages.",
+      "nonvacuity": "With both languages nonempty, degree one has a witness from a degree-one concatenation. A gap therefore asks for additional structure at higher degrees.",
+      "quantifiers": "For each proposed degree the spectrum predicate existentially quantifies an output word and binds all smaller-degree tests to that word.",
+      "scope_and_credit": "The construction is the insertion-degree spectrum of Hughes's Section Eleven, with the explanation of source-pair ambiguity on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper endpoint is included. If a chosen language is empty, the pairwise assumption holds vacuously and the full-language gap still requires an attained degree.",
+      "clause": "local-singleton-no-gap",
+      "conclusion": "Every smaller positive degree up to the realized degree is attained in that same singleton spectrum, independently for each chosen source pair.",
+      "definitions": "The singleton spectrum applies the same minimum-degree predicate to the two singleton languages. An initial interval is downward closed among positive integers.",
+      "dependencies": "The clause uses the spectrum at singleton sets and ordinary natural number bounds. The global Singleton No-Gap Conjecture is unnecessary as a premise.",
+      "hypotheses": "The local implication uses membership of the two source words and attainment of the upper degree in their singleton spectrum.",
+      "nonvacuity": "A selected source pair always has a degree-one output. For example, a pair of empty words has the singleton spectrum consisting of degree one and satisfies the local criterion.",
+      "quantifiers": "Every word in the chosen first language and every word in the chosen second language are checked. For each realized degree, the test includes every positive degree at most that degree.",
+      "scope_and_credit": "The singleton notation appears on page eight. The local hypothesis over the selected Cartesian product is stated explicitly in Hughes's Problem One on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero is excluded by positivity, and a missing degree beyond all attained degrees is outside the strict gap condition.",
+      "clause": "existential-gap",
+      "conclusion": "A witness answers Hughes's existence question affirmatively. The negation asserts downward closure of the positive degree spectrum for every finite pair with the stipulated local property.",
+      "definitions": "The skipped degree has no output whose minimum is that degree. The attained degree has an output whose minimum takes the larger value.",
+      "dependencies": "Both final spectrum tests use the full languages and a minimum over all their source representations. No separability condition is imposed.",
+      "hypotheses": "The same finite language pair satisfies the local singleton condition, and strict inequality places the missing degree below the attained degree.",
+      "nonvacuity": "The attained degree requires a shuffle output. An empty language or a spectrum confined to degree one cannot witness these gap conditions.",
+      "quantifiers": "After choosing the alphabet and languages, there must exist a skipped positive natural degree and a strictly larger attained natural degree in that order.",
+      "scope_and_credit": "Hughes's Problem One asks whether representation erasure removes every witness of an intermediate degree while leaving some larger minimum degree.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b56ead45a46be2741db5113a888f82aa395e3a23e8cf6c21d1b2385c28c51b4",
+  "repository": "lean4human/L4H-20261211-205828-0C37-HughesFiniteRepresentationErasure",
+  "reviewer_operation": "site-review-ltkR4lzn-x4CrASetWaDdCaRyjLJhYLkjF-gZDc6f0Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source supplies the finite alphabet and positive-degree factorization in Section Two, the minimum and language spectrum on page eight, and the local singleton hypothesis and gap question on page nine. The clauses account for both finite language witnesses, the full factorization, every smaller positive degree in minimization, the pairwise hypothesis, and the missed and attained degrees for the whole pair. The existence orientation captures the question and leaves its negation as the negative answer.",
+  "source_digest": "020badda2f34ddb37af64f0f810e4648b7437184d60891297eb486b69f3023ee",
+  "target_id": "proposition"
+}
